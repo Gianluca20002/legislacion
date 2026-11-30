@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg text-ink font-sans;
+  margin: 0;
+}
+
+/* Marco de foco visible para quien navega con teclado (Tab). :focus-visible no lo muestra al hacer clic con el
+   mouse. Sobre fondo navy (footer) el marco va en blanco para que se vea. */
+:focus-visible {
+  outline: 3px solid theme('colors.navy.DEFAULT');
+  outline-offset: 2px;
+}
+
+footer :focus-visible {
+  outline-color: #fff;
+}
+
+/* Los campos de texto y las listas desplegables muestran el marco siempre que tienen el foco, también con el mouse,
+   para que se vea dónde se está escribiendo */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid theme('colors.navy.DEFAULT');
+  outline-offset: 1px;
+}
+
+@media print {
+  header,
+  footer {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

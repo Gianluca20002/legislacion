@@ -1,0 +1,42 @@
+# Configuración para Apache (en nginx, ver nginx-legislacion.conf). Vite copia este archivo a dist/ en cada build.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Forzar HTTPS (también detrás de un proxy o balanceador que termina el SSL)
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Páginas que tienen su propio HTML, generado en el build con la vista previa para WhatsApp y Facebook:
+  # /normas -> normas.html, /norma/ordenanza-1005-2008 -> norma/ordenanza-1005-2008.html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+
+  # El resto de las rutas de la aplicación (ej. una norma que no existe): si no es un archivo real, servir index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # El navegador recuerda por un año que el sitio solo se abre por HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Solo se cargan scripts, estilos y fuentes del propio sitio
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+
+  # Los archivos de assets/ (JS, CSS, fuentes, imágenes) llevan un código en el nombre que cambia con cada versión,
+  # así que el navegador puede guardarlos un año sin volver a pedirlos. index.html se revisa siempre.
+  <If "%{REQUEST_URI} =~ m#/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <If "%{REQUEST_URI} !~ m#/assets/#">
+    Header set Cache-Control "no-cache"
+  </If>
+</IfModule>
