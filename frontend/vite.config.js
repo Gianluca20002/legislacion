@@ -85,9 +85,10 @@ function sitemap(sitioUrl) {
           { ruta: '/', fecha: ultima, prioridad: '1.0' },
           { ruta: '/normas', fecha: ultima, prioridad: '0.9' },
           { ruta: '/boletines', fecha: ultima, prioridad: '0.8' },
-          { ruta: '/ayuda', prioridad: '0.5' },
-          { ruta: '/municipal', prioridad: '0.5' },
-          { ruta: '/servicios', prioridad: '0.5' },
+          // El resto de las páginas fijas (ayuda, municipal, servicios, documentos de las tarjetas del inicio)
+          ...Object.keys(PAGINAS)
+            .filter((ruta) => !['/normas', '/boletines'].includes(ruta))
+            .map((ruta) => ({ ruta, prioridad: '0.5' })),
           ...NORMAS.map((n) => ({
             ruta: `/norma/${n.id}`,
             fecha: n.volumenes.map((v) => v.actualizado).sort().at(-1),

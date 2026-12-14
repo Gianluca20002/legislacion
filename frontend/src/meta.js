@@ -3,6 +3,7 @@
    - el build (vite.config.js), que los escribe en un HTML por página para que WhatsApp, Facebook y X muestren la
      vista previa del enlace (esas apps no ejecutan JavaScript, así que no ven lo que cambia usePagina). */
 import { nombreNorma } from './api.js';
+import { SECCIONES } from './data/secciones.js';
 
 export const SITIO = 'Legislación Municipal — Malvinas Argentinas';
 
@@ -45,6 +46,8 @@ export const PAGINAS = {
     descripcion:
       'Servicios online del Municipio de Malvinas Argentinas: pagos, habilitaciones, reclamos, turnos de salud, empleo, mapas y guía de trámites.',
   },
+  // Páginas de documentos de las tarjetas del inicio (src/data/secciones.js)
+  ...Object.fromEntries(Object.entries(SECCIONES).map(([ruta, { titulo, descripcion }]) => [ruta, { titulo, descripcion }])),
 };
 
 export function metaNorma(norma) {

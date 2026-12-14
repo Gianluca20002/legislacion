@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
+import { SECCIONES } from './data/secciones';
 
 // El inicio viene incluido; el resto de las páginas se descarga recién cuando se abre
 const Normas = lazy(() => import('./pages/Normas'));
@@ -12,6 +13,7 @@ const Ayuda = lazy(() => import('./pages/Ayuda'));
 const Boletines = lazy(() => import('./pages/Boletines'));
 const Municipal = lazy(() => import('./pages/Municipal'));
 const Servicios = lazy(() => import('./pages/Servicios'));
+const Seccion = lazy(() => import('./pages/Seccion'));
 
 // Mientras se descarga una página: ocupa lugar para que el footer no salte hacia arriba
 function Cargando() {
@@ -49,6 +51,9 @@ export default function App() {
             <Route path="/boletines" element={<Boletines />} />
             <Route path="/municipal" element={<Municipal />} />
             <Route path="/servicios" element={<Servicios />} />
+            {Object.keys(SECCIONES).map((ruta) => (
+              <Route key={ruta} path={ruta} element={<Seccion />} />
+            ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
