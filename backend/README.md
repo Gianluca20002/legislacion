@@ -23,6 +23,17 @@ copiar archivos del sitio público.
    ```
    (o desde phpMyAdmin: crear la base y usar la pestaña *Importar* con `schema.sql`).
 
+   Luego cargar los datos iniciales (las normas y los boletines que ya tiene el sitio), que están en
+   `datos/`. Importar **después** de `schema.sql` y con `--default-character-set=utf8mb4` para que los
+   acentos entren bien:
+
+   ```
+   mysql -u USUARIO -p NOMBRE_BASE --default-character-set=utf8mb4 < datos/datos-normas.sql
+   mysql -u USUARIO -p NOMBRE_BASE --default-character-set=utf8mb4 < datos/datos-boletines.sql
+   ```
+   Son 231 normas, 42 volúmenes del Digesto y 801 Boletines Oficiales. Se pueden volver a importar sin
+   duplicar (actualizan lo que ya exista). En phpMyAdmin: pestaña *Importar*, un archivo por vez.
+
 3. **Configurar** la conexión: copiar `config.example.php` como `config.php` y completar el nombre de la
    base, el usuario y la contraseña de MySQL. En `origenes_permitidos` dejar la dirección real del sitio.
    `config.php` **no** está en el repositorio (tiene la contraseña).
