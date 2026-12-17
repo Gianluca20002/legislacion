@@ -173,6 +173,9 @@ export default function Footer() {
           <Link to="/ayuda" className={linkClass}>
             Cómo leer una norma
           </Link>
+          <Link to="/admin" className={linkClass}>
+            Administración
+          </Link>
         </div>
 
         <div>
