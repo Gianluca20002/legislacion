@@ -1,2 +1,5 @@
 # La configuración real tiene la clave de la base de datos: nunca se sube al repositorio.
 config.php
+
+# Credenciales del entorno de prueba local (no subir)
+CREDENCIALES-LOCAL.txt

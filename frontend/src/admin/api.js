@@ -51,4 +51,11 @@ export const api = {
   crearNorma: (datos) => pedir('/normas.php', { method: 'POST', body: datos }),
   editarNorma: (id, datos) => pedir(`/normas.php?id=${encodeURIComponent(id)}`, { method: 'PUT', body: datos }),
   borrarNorma: (id) => pedir(`/normas.php?id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  // Boletines: clase = 'digesto' (volúmenes) u 'oficial' (Boletines Oficiales)
+  listarBoletines: (clase, q = '') => pedir(`/boletines.php?clase=${clase}${q ? `&q=${encodeURIComponent(q)}` : ''}`),
+  verBoletin: (clase, id) => pedir(`/boletines.php?clase=${clase}&id=${encodeURIComponent(id)}`),
+  crearBoletin: (clase, datos) => pedir(`/boletines.php?clase=${clase}`, { method: 'POST', body: datos }),
+  editarBoletin: (clase, id, datos) => pedir(`/boletines.php?clase=${clase}&id=${encodeURIComponent(id)}`, { method: 'PUT', body: datos }),
+  borrarBoletin: (clase, id) => pedir(`/boletines.php?clase=${clase}&id=${encodeURIComponent(id)}`, { method: 'DELETE' }),
 };

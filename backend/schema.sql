@@ -58,3 +58,33 @@ CREATE TABLE IF NOT EXISTS login_intentos (
   PRIMARY KEY (id),
   KEY idx_ip_cuando (ip, cuando)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Volúmenes del Digesto Municipal (la obra encuadernada por tomos).
+CREATE TABLE IF NOT EXISTS digesto_volumenes (
+  vol         VARCHAR(10)  NOT NULL,            -- "1", "8a", "12b"...
+  orden       INT          NOT NULL DEFAULT 0,  -- para ordenarlos (vol no siempre es numérico)
+  nombre      VARCHAR(200) NOT NULL DEFAULT '',
+  actualizado DATE         NULL,                -- última actualización
+  tapa        VARCHAR(300) NOT NULL DEFAULT '', -- imagen de tapa
+  pdf         VARCHAR(400) NOT NULL DEFAULT '', -- PDF del volumen completo
+  descripcion TEXT         NULL,
+  contenido   JSON         NULL,                -- ["Ord. 1005/08 ...", ...] índice del volumen
+  creado      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  modificado  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (vol)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Boletines Oficiales, suplementos y digestos (cada publicación periódica).
+CREATE TABLE IF NOT EXISTS boletines_oficiales (
+  id         VARCHAR(20)  NOT NULL,             -- identificador interno
+  tipo       VARCHAR(20)  NOT NULL DEFAULT 'Boletín', -- Boletín, Suplemento, Digesto
+  numero     VARCHAR(20)  NOT NULL DEFAULT '',
+  periodo    VARCHAR(40)  NOT NULL DEFAULT '',  -- "Noviembre 3", "Volumen 10"...
+  anio       SMALLINT     NULL,
+  sin_pdf    TINYINT(1)   NOT NULL DEFAULT 0,   -- 1 = no tiene PDF publicado
+  creado     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  modificado DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_anio (anio),
+  KEY idx_tipo (tipo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

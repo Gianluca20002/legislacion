@@ -85,3 +85,11 @@ Municipio.
 | POST | `/api/normas.php` | Crear | sesión + CSRF |
 | PUT | `/api/normas.php?id=SLUG` | Editar | sesión + CSRF |
 | DELETE | `/api/normas.php?id=SLUG` | Borrar | sesión + CSRF + rol admin |
+| GET | `/api/boletines.php?clase=digesto\|oficial` | Listar (filtro: `q`) | — |
+| GET | `/api/boletines.php?clase=...&id=CLAVE` | Ver uno | — |
+| POST | `/api/boletines.php?clase=...` | Crear | sesión + CSRF |
+| PUT | `/api/boletines.php?clase=...&id=CLAVE` | Editar | sesión + CSRF |
+| DELETE | `/api/boletines.php?clase=...&id=CLAVE` | Borrar | sesión + CSRF + rol admin |
+
+> `clase=digesto` administra los volúmenes del Digesto (clave: el número de volumen); `clase=oficial`
+> administra los Boletines Oficiales (clave: su identificador).
