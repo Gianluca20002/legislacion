@@ -14,6 +14,8 @@ const Boletines = lazy(() => import('./pages/Boletines'));
 const Municipal = lazy(() => import('./pages/Municipal'));
 const Servicios = lazy(() => import('./pages/Servicios'));
 const Seccion = lazy(() => import('./pages/Seccion'));
+// Panel de administración: se descarga solo al entrar a /admin
+const Admin = lazy(() => import('./admin/Admin'));
 
 // Mientras se descarga una página: ocupa lugar para que el footer no salte hacia arriba
 function Cargando() {
@@ -51,6 +53,7 @@ export default function App() {
             <Route path="/boletines" element={<Boletines />} />
             <Route path="/municipal" element={<Municipal />} />
             <Route path="/servicios" element={<Servicios />} />
+            <Route path="/admin/*" element={<Admin />} />
             {Object.keys(SECCIONES).map((ruta) => (
               <Route key={ruta} path={ruta} element={<Seccion />} />
             ))}

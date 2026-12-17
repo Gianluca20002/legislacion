@@ -74,7 +74,9 @@ function sitemap(sitioUrl) {
     name: 'sitemap',
     apply: 'build',
     generateBundle() {
-      const robots = ['User-agent: *', 'Allow: /']
+      // El panel de administración (/admin) no debe aparecer en Google
+      const carpetaAdmin = (sitioUrl ? new URL(sitioUrl).pathname.replace(/\/*$/, '') : '') + '/admin'
+      const robots = ['User-agent: *', 'Allow: /', `Disallow: ${carpetaAdmin}`]
       if (!sitioUrl) {
         this.warn('Falta SITIO_URL en frontend/.env: no se genera sitemap.xml (ver README)')
       } else {

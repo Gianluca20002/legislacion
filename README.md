@@ -54,8 +54,23 @@ WhatsApp y Facebook guardan la vista previa un tiempo: para ver un cambio ensegu
 - `/boletines` — Volúmenes del Digesto Municipal y buscador de Boletines Oficiales, suplementos y digestos.
 - `/ayuda` — Cómo leer una norma (tipos, partes y estados de vigencia).
 - `/municipal` y `/servicios` — Enlaces a documentos y servicios online del portal municipal.
+- `/admin` — Panel de administración (con login) para cargar, editar y borrar normas. Ver `backend/`.
 
 Cualquier otra ruta redirige al inicio.
+
+## Panel de administración (`/admin`)
+
+Panel con usuario y contraseña para administrar las normas sin tocar código, respaldado por una API en
+**PHP + MySQL** (carpeta `backend/`). El panel en React está en `frontend/src/admin/` y se descarga aparte,
+solo al entrar a `/admin`, así que no afecta el peso del sitio público.
+
+La instalación del backend (base de datos, configuración y primer usuario) la hace el área de sistemas en el
+servidor: ver **`backend/README.md`**.
+
+> **Nota:** hoy el panel guarda las normas en la base de datos, pero el **sitio público** sigue leyendo los
+> datos de `frontend/src/data/`. Conectar las páginas públicas a la base (para que lo cargado en el panel se
+> vea en el sitio) es el paso siguiente: implica cambiar `frontend/src/api.js` por llamadas a la API y ajustar
+> cómo el build arma las vistas previas y el sitemap.
 
 ## Datos
 

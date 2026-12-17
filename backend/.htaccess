@@ -1,0 +1,6 @@
+# Protección para servidores Apache. En nginx esto se configura aparte (ver README del backend).
+
+# Nunca servir por web la configuración, el esquema ni los scripts de línea de comandos.
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql|crear-usuario\.php|README\.md)$">
+    Require all denied
+</FilesMatch>
