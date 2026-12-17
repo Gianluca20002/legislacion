@@ -44,7 +44,7 @@ export default function AdminLogin({ onEntrar }) {
             {error}
           </p>
         )}
-        <label className="block text-sm font-600 text-navy mb-1" htmlFor="usuario">Usuario</label>
+        <label className="block text-sm font-600 text-navy mb-1" htmlFor="usuario">Usuario o correo</label>
         <input
           id="usuario"
           className="w-full border border-border rounded-md px-3 py-2 mb-4 outline-none focus:border-navy"
