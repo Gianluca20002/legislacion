@@ -1,9 +1,22 @@
 import { useState } from 'react';
 
 // Pantalla de inicio de sesión del panel.
+// Ojo tachado (contraseña oculta) / ojo abierto (contraseña visible)
+function OjoIcon({ visible }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      {!visible && <line x1="3" y1="3" x2="21" y2="21" />}
+    </svg>
+  );
+}
+
 export default function AdminLogin({ onEntrar }) {
   const [usuario, setUsuario] = useState('');
   const [clave, setClave] = useState('');
+  const [verClave, setVerClave] = useState(false);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(false);
 
@@ -41,14 +54,26 @@ export default function AdminLogin({ onEntrar }) {
           autoFocus
         />
         <label className="block text-sm font-600 text-navy mb-1" htmlFor="clave">Contraseña</label>
-        <input
-          id="clave"
-          type="password"
-          className="w-full border border-border rounded-md px-3 py-2 mb-6 outline-none focus:border-navy"
-          value={clave}
-          onChange={(e) => setClave(e.target.value)}
-          autoComplete="current-password"
-        />
+        <div className="relative mb-6">
+          <input
+            id="clave"
+            type={verClave ? 'text' : 'password'}
+            className="w-full border border-border rounded-md px-3 py-2 pr-10 outline-none focus:border-navy"
+            value={clave}
+            onChange={(e) => setClave(e.target.value)}
+            autoComplete="current-password"
+          />
+          <button
+            type="button"
+            onClick={() => setVerClave((v) => !v)}
+            aria-label={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            aria-pressed={verClave}
+            title={verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-navy bg-transparent border-none cursor-pointer p-1 flex"
+          >
+            <OjoIcon visible={verClave} />
+          </button>
+        </div>
         <button
           type="submit"
           disabled={cargando}
