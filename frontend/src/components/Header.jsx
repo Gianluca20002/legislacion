@@ -172,6 +172,13 @@ export default function Header() {
               <LupaIcon size={14} />
             </button>
           </form>
+          <Link
+            to="/admin"
+            title="Panel de administración"
+            className="whitespace-nowrap py-1.5 px-3.5 rounded-full bg-navy text-white text-[13px] font-semibold no-underline hover:bg-navy-dark"
+          >
+            Admin
+          </Link>
           <button
             type="button"
             onClick={() => setAbierto((v) => !v)}
